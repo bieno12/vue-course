@@ -19,6 +19,7 @@ const routes = [
     path: '/product/:productId(\\d+)',
     name: 'product-detail',
     component: ProductView,
+    props: true,
   },
   {
     path: '/:catchAll(.*)',
