@@ -18,7 +18,9 @@ defineProps({
         <span v-if="product.discount" class="text-muted line-through"> {{ product.price }} $</span>
       </p>
       <div class="card-actions justify-end">
-        <button class="btn btn-primary">Buy Now</button>
+        <RouterLink :to="{ name: 'product-detail', params: { productId: product.id } }">
+          <button class="btn btn-primary">View</button>
+        </RouterLink>
       </div>
     </div>
   </div>
