@@ -1,3 +1,15 @@
+<script setup>
+import { onMounted, onUnmounted } from 'vue'
+
+onMounted(() => {
+  console.log('banner mounted')
+})
+
+onUnmounted(() => {
+  console.log('banner unmounted')
+})
+</script>
+
 <template>
   <div class="carousel w-full">
     <div id="slide1" class="carousel-item relative w-full">

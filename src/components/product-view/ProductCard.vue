@@ -1,28 +1,21 @@
 <script setup>
 defineProps({
-  relatedProduct: null,
+  product: null,
 })
 </script>
 <template>
   <div class="card bg-base-100 w-96 shadow-sm shadow-black">
     <figure>
-      <img :src="relatedProduct.image" alt="Shoes" />
+      <img :src="product.image" alt="Shoes" />
     </figure>
     <div class="card-body">
-      <h2 class="card-title">{{ relatedProduct.name }}</h2>
+      <h2 class="card-title">{{ product.name }}</h2>
       <p>
-        {{ relatedProduct.description }}
+        {{ product.description }}
       </p>
       <p>
-        <span
-          >{{
-            relatedProduct.price - (relatedProduct.discount / 100) * relatedProduct.price
-          }}
-          $</span
-        >
-        <span v-if="relatedProduct.discount" class="text-muted line-through">
-          {{ relatedProduct.price }} $</span
-        >
+        <span>{{ product.price - (product.discount / 100) * product.price }} $</span>
+        <span v-if="product.discount" class="text-muted line-through"> {{ product.price }} $</span>
       </p>
       <div class="card-actions justify-end">
         <button class="btn btn-primary">Buy Now</button>
