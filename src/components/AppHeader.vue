@@ -15,9 +15,9 @@ import { RouterLink } from 'vue-router'
           <RouterLink :to="{ name: 'about' }">About Us</RouterLink>
         </li>
         <li class="menu-">
-          <RouterLink :to="{ name: 'product-detail', params: { productId: 1 } }"
-            >Product</RouterLink
-          >
+          <RouterLink :to="{ name: 'product-detail', params: { productId: 1 } }">
+            Product
+          </RouterLink>
         </li>
       </ul>
     </div>
