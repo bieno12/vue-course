@@ -1,6 +1,31 @@
+import AboutView from "@/views/AboutView.vue";
+import HomeView from "@/views/HomeView.vue";
+import NotFoundView from "@/views/NotFoundView.vue";
+import ProductView from "@/views/ProductView.vue";
 import { createRouter, createWebHistory } from "vue-router";
 
-const routes = [];
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+  },
+  {
+    path: '/about',
+    name: 'about',
+    component: AboutView,
+  },
+  {
+    path: '/product/:productId(\\d+)',
+    name: 'product-detail',
+    component: ProductView,
+  },
+  {
+    path: '/:catchAll(.*)',
+    name: 'not-found',
+    component: NotFoundView,
+  },
+];
 
 
 const router = createRouter({
