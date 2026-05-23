@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import { RouterLink } from 'vue-router'
+</script>
 <template>
   <div class="navbar bg-base-100 shadow-sm">
     <div class="flex-1">
@@ -6,15 +8,16 @@
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal px-1">
-        <li><a>Link</a></li>
-        <li>
-          <details>
-            <summary>Parent</summary>
-            <ul class="bg-base-100 rounded-t-none p-2">
-              <li><a>Link 1</a></li>
-              <li><a>Link 2</a></li>
-            </ul>
-          </details>
+        <li class="menu-">
+          <RouterLink :to="{ name: 'home' }">Home</RouterLink>
+        </li>
+        <li class="menu-">
+          <RouterLink :to="{ name: 'about' }">About Us</RouterLink>
+        </li>
+        <li class="menu-">
+          <RouterLink :to="{ name: 'product-detail', params: { productId: 1 } }"
+            >Product</RouterLink
+          >
         </li>
       </ul>
     </div>
