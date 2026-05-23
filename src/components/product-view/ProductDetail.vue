@@ -1,6 +1,15 @@
 <script setup>
-defineProps({
+import { onMounted, onUnmounted } from 'vue'
+
+const props = defineProps({
   product: null,
+})
+const emit = defineEmits(['buy'])
+onMounted(() => {
+  console.log('ProductDetail mounted for ID: ' + props.product.id)
+})
+onUnmounted(() => {
+  console.log('ProductDetail Unmounted')
 })
 </script>
 <template>
@@ -13,7 +22,10 @@ defineProps({
         <h1 class="text-2xl">{{ product.name }}</h1>
         <p>{{ product.description }}</p>
       </div>
-
+      <div class="p-4">
+        <div class="badge badge-success" v-if="product.stock > 0">{{ product.stock }} in stock</div>
+        <div class="badge badge-error" v-else>out of stock</div>
+      </div>
       <div class="space-y-4">
         <div class="space-x-2">
           <span>{{ product.price - (product.discount / 100) * product.price }} $</span>
@@ -21,7 +33,13 @@ defineProps({
             {{ product.price }} $</span
           >
         </div>
-        <button class="btn">Add to Cart</button>
+        <button
+          class="btn btn-primary"
+          @click="emit('buy', product)"
+          :disabled="product.stock == 0"
+        >
+          Buy
+        </button>
       </div>
     </div>
   </div>
