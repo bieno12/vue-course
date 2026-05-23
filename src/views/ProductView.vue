@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import ProductDetail from './ProductDetail.vue'
-import RelatedProductCard from './RelatedProductCard.vue'
+import ProductDetail from '@/components/product-view/ProductDetail.vue'
+import RelatedProductCard from '@/components/product-view/ProductCard.vue'
 
 const product = ref({
   id: 1,
@@ -44,10 +44,10 @@ const relatedProducts = ref([
   <div class="">
     <ProductDetail :product="product" />
     <div class="flex justify-around">
-      <RelatedProductCard
+      <ProductCard
         v-for="product in relatedProducts"
         :key="product.id"
-        :relatedProduct="product"
+        :related-product="product"
       />
     </div>
   </div>

@@ -1,13 +1,13 @@
 <script setup>
 import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
-import ProductPage from './components/product-page/ProductPage.vue'
 import './styles.css'
+import ProductView from './views/ProductView.vue'
 </script>
 
 <template>
   <AppHeader />
-  <ProductPage />
+  <ProductView />
   <AppFooter />
 </template>
 
