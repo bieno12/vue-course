@@ -21,25 +21,32 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   function removeFromCart(product) {
-    items.value = items.value.filter(item => item.product.id !== item.product.id);
+    items.value = items.value.filter(item => item.product.id !== product.id);
   }
 
   function increaseItemQuantity(product) {
-    const item = items.value.find(item => item.product.id === item.product.id);
+    const item = items.value.find(item => item.product.id === product.id);
     item.quantity++;
   }
 
   function decreaseItemQuantity(product) {
-    const item = items.value.find(item => item.product.id === item.product.id);
+    const item = items.value.find(item => item.product.id === product.id);
     if (item.quantity > 1)
       item.quantity--;
 
   }
+  function clearCart() {
+    items.value = []
+  }
+
   return {
     items,
+    totalItems,
+    totalPrice,
     addToCart,
     removeFromCart,
     increaseItemQuantity,
     decreaseItemQuantity,
+    clearCart,
   }
 })
