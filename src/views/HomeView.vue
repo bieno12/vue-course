@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import CarouselBanner from '@/components/CarouselBanner.vue'
 import ProductCard from '@/components/product-view/ProductCard.vue'
+import { useProductStore } from '@/stores/productStore'
+import { storeToRefs } from 'pinia'
 import { onMounted, onUnmounted } from 'vue'
-const props = defineProps({
-  products: {
-    type: Array,
-    required: true,
-  },
-})
+
+const productStore = useProductStore()
+const { products } = storeToRefs(productStore)
+
+productStore.fetchProducts()
 onMounted(() => {
-  console.log(`HomeView mounted — ${props.products.length} products loaded`)
+  console.log(`HomeView mounted — ${products.value.length} products loaded`)
 })
 
 onUnmounted(() => {
@@ -25,7 +26,7 @@ onUnmounted(() => {
     </div>
     <div>
       <h1>Products</h1>
-      <div class="flex justify-between gap-4">
+      <div class="flex justify-between gap-4 flex-wrap">
         <ProductCard v-for="product in products" :key="product.id" :product="product" />
       </div>
     </div>

@@ -3,11 +3,11 @@ import { defineStore } from "pinia";
 import { useApi } from "@/composables/useApi";
 
 export const useProductStore = defineStore('product', () => {
-  const products = ref(null)
+  const products = ref([])
   const loading = ref(false);
   const error = ref(null);
 
-  const api = useApi('localhost:3000/products');
+  const api = useApi('http://localhost:3000/products');
 
   watchEffect(() => {
     loading.value = api.loading.value;
