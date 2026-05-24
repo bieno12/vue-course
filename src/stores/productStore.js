@@ -39,7 +39,11 @@ export const useProductStore = defineStore('product', () => {
   }
 
   const getProductById = computed(() => {
-    return (productId) => products.value.find(p => p.id == productId)
+
+    return async (productId) => {
+      await api.getOne(productId)
+      return api.data.value
+    };
   })
 
   return {

@@ -1,10 +1,11 @@
 <script setup>
+import { useCartStore } from '@/stores/cartStore'
 import { onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   product: null,
 })
-const emit = defineEmits(['buy'])
+const cartStore = useCartStore()
 onMounted(() => {
   console.log('ProductDetail mounted for ID: ' + props.product.id)
 })
@@ -19,7 +20,7 @@ onUnmounted(() => {
     </div>
     <div class="p-5 flex flex-col justify-between ali">
       <div class="space-y-4">
-        <h1 class="text-2xl">{{ product.name }}</h1>
+        <h1 class="text-2xl">{{ product.title }}</h1>
         <p>{{ product.description }}</p>
       </div>
       <div class="p-4">
@@ -28,18 +29,31 @@ onUnmounted(() => {
       </div>
       <div class="space-y-4">
         <div class="space-x-2">
-          <span>{{ product.price - (product.discount / 100) * product.price }} $</span>
+          <span
+            >{{
+              (product.price - (product.discountPercentage / 100) * product.price).toFixed(2)
+            }}
+            $</span
+          >
           <span v-if="product.discount" class="text-muted line-through">
             {{ product.price }} $</span
           >
         </div>
-        <button
-          class="btn btn-primary"
-          @click="emit('buy', product)"
-          :disabled="product.stock == 0"
-        >
-          Buy
-        </button>
+        <div>
+          <template v-if="!cartStore.isProductInCart(product)">
+            <button
+              class="btn btn-primary"
+              v-if="product.stock > 0"
+              @click="cartStore.addToCart(product)"
+            >
+              Add to cart
+            </button>
+            <button class="btn btn-primary" disabled v-else>Out of Stock</button>
+          </template>
+          <button class="btn btn-primary" v-else @click="cartStore.removeFromCart(product)">
+            remove from cart
+          </button>
+        </div>
       </div>
     </div>
   </div>

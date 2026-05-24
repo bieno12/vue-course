@@ -1,4 +1,5 @@
 import AboutView from "@/views/AboutView.vue";
+import CartView from "@/views/CartView.vue";
 import HomeView from "@/views/HomeView.vue";
 import NotFoundView from "@/views/NotFoundView.vue";
 import ProductView from "@/views/ProductView.vue";
@@ -20,6 +21,11 @@ const routes = [
     name: 'product-detail',
     component: ProductView,
     props: true,
+  },
+  {
+    path: '/cart',
+    name: 'cart',
+    component: CartView,
   },
   {
     path: '/:catchAll(.*)',
