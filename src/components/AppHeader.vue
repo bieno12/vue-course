@@ -1,5 +1,14 @@
 <script setup>
+import { onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
+
+onMounted(() => {
+  console.log('app header mounted')
+})
+
+onUnmounted(() => {
+  console.log('app header unmounted')
+})
 </script>
 <template>
   <div class="navbar bg-base-100 shadow-sm">

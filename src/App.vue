@@ -50,11 +50,17 @@ const products = ref([
     tags: ['Summer', 'Casual'],
   },
 ])
+
+function handleBuy(p) {
+  const product = products.value.find((prod) => prod.id == p.id)
+  if (!product || product.stock <= 0) return
+  product.stock--
+}
 </script>
 
 <template>
   <AppHeader />
-  <RouterView :products="products" />
+  <RouterView :products="products" @buy="handleBuy" />
   <AppFooter />
 </template>
 
