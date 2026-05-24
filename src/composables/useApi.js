@@ -50,7 +50,7 @@ export function useApi(baseUrl) {
       loading.value = false;
     }
   }
-  async function update(id) {
+  async function update(id, obj) {
     loading.value = true;
     data.value = null;
     error.value = null;
@@ -58,6 +58,7 @@ export function useApi(baseUrl) {
     try {
       const response = await fetch(`${baseUrl}/${id}`, {
         method: 'PUT',
+        body: JSON.stringify(obj)
       });
 
       if (!response.ok) {

@@ -1,0 +1,45 @@
+import { defineStore } from "pinia";
+import { useLocalStorage } from "@/composables/useLocalStorage";
+import { computed } from "vue";
+
+export const useCartStore = defineStore('cart', () => {
+  const items = useLocalStorage('items', []);
+
+  const totalItems = computed(() => items.value.reduce((acc, i) => acc + i.quantity), 0);
+  const totalPrice = computed(() => items.value.reduce((acc, i) => acc + i.quantity * i.product.price));
+
+  function addToCart(product) {
+    // find if the product in the cart already
+    const found = items.value.find(item => item.product.id === product.id)
+    if (found)
+      return
+    //add product to cart
+
+    items.value.push({ product, quantity: 1 })
+
+
+  }
+
+  function removeFromCart(product) {
+    items.value = items.value.filter(item => item.product.id !== item.product.id);
+  }
+
+  function increaseItemQuantity(product) {
+    const item = items.value.find(item => item.product.id === item.product.id);
+    item.quantity++;
+  }
+
+  function decreaseItemQuantity(product) {
+    const item = items.value.find(item => item.product.id === item.product.id);
+    if (item.quantity > 1)
+      item.quantity--;
+
+  }
+  return {
+    items,
+    addToCart,
+    removeFromCart,
+    increaseItemQuantity,
+    decreaseItemQuantity,
+  }
+})
